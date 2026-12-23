@@ -1,0 +1,59 @@
+# The front desk. `make` explains itself.
+
+ROOMS := $(patsubst exhibits/%/Makefile,%,$(sort $(wildcard exhibits/*/Makefile)))
+
+# What to take: names, or name:version. Everything by default.
+BLOCKS ?= $(ROOMS)
+SKIP   ?=
+# The version to use when a name does not say. A piece without it uses its own.
+IMPL   ?= c
+
+BLOCK_DIR ?= $(HOME)/.config/i3blocks/blocks
+
+versions = $(shell sed -n 's/^IMPLS *:= *//p' exhibits/$(1)/Makefile)
+name     = $(firstword $(subst :, ,$(1)))
+version  = $(or $(word 2,$(subst :, ,$(1))),$(filter $(IMPL),$(call versions,$(call name,$(1)))),$(firstword $(call versions,$(call name,$(1)))))
+
+UNKNOWN := $(filter-out $(ROOMS),$(foreach b,$(BLOCKS),$(call name,$(b))) $(SKIP))
+ifneq ($(UNKNOWN),)
+$(error There is no room called: $(UNKNOWN). The rooms are: $(ROOMS))
+endif
+
+CHOSEN := $(foreach b,$(BLOCKS),$(if $(filter $(call name,$(b)),$(SKIP)),,$(b)))
+PIECES := $(foreach b,$(CHOSEN),$(call name,$(b)).$(call version,$(b)))
+
+.PHONY: help list build install test $(ROOMS) $(addprefix build.,$(PIECES)) $(addprefix install.,$(PIECES))
+.DEFAULT_GOAL := help
+
+help:
+	@printf '%s\n' \
+		'make list                              Every piece and the versions it comes in' \
+		'make cpu                               Build one piece' \
+		'make cpu IMPL=rs                       The same piece, in Rust' \
+		'make build BLOCKS="cpu:c volume:rs"    Build a selection, choosing the version of each' \
+		'make build SKIP="gpu eva"              Build everything except these' \
+		'make install ...                       The same choices, then copy them to BLOCK_DIR' \
+		'make test                              Run the tests' \
+		'' \
+		'Builds go to build/<version>/<name>. Delete build/ and target/ to start over.' \
+		'BLOCK_DIR is $(BLOCK_DIR)' \
+		'BUILD=release turns on optimisation for the C.'
+
+list:
+	@$(foreach r,$(ROOMS),printf '%-14s %s\n' '$(r)' '$(call versions,$(r))';)
+
+build:   $(addprefix build.,$(PIECES))
+install: $(addprefix install.,$(PIECES))
+
+$(addprefix build.,$(PIECES)): build.%:
+	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) build IMPL=$(patsubst .%,%,$(suffix $*))
+
+$(addprefix install.,$(PIECES)): install.%:
+	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) install IMPL=$(patsubst .%,%,$(suffix $*))
+
+$(ROOMS):
+	@$(MAKE) --no-print-directory build BLOCKS=$@
+
+test:
+	@$(MAKE) --no-print-directory -C arena test
+	@$(MAKE) --no-print-directory -C shared test
