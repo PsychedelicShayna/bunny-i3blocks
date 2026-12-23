@@ -181,7 +181,7 @@ Other rooms: [`gallery/`](gallery/README.md) (the full catalogue), [`arena/`](ar
 
 ## Quick start
 
-You need GNU `make`, `gcc`, `json-c` and glibc 2.38 or newer for this one. It reads the CPU frequency from `/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq` and crashes where that file is missing, as in many virtual machines; `make cpu IMPL=rs` shows `0` there instead.
+You need GNU `make`, `gcc`, `json-c` and glibc 2.38 or newer for this one. It reads the CPU frequency from `/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq` and crashes where that file is missing, as in many virtual machines; the Rust version shows `0` there instead, and `make install BLOCKS=cpu:rs` builds and installs it in place of the last two lines.
 
 ```sh
 git clone https://github.com/PsychedelicShayna/bunny-i3blocks
