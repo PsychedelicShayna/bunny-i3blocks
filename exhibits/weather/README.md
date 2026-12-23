@@ -16,7 +16,8 @@ The C version requires `libcurl`.
 ```sh
 make weather          # C version -> build/c/weather
 make weather IMPL=rs  # Rust version -> build/rs/weather
-make install BLOCKS=weather
+make install BLOCKS=weather     # Install the C version
+make install BLOCKS=weather:rs  # or the Rust one
 ```
 
 i3blocks entry (with optional Rust coordinate properties):

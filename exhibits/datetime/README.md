@@ -9,7 +9,8 @@ Shows the day and date, a season icon and colour, the `HH:MM:SS` time, the hour,
 ```sh
 make datetime          # C version -> build/c/datetime
 make datetime IMPL=rs  # Rust version -> build/rs/datetime
-make install BLOCKS=datetime
+make install BLOCKS=datetime     # Install the C version
+make install BLOCKS=datetime:rs  # or the Rust one
 ```
 
 i3blocks entry:

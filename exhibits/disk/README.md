@@ -21,7 +21,8 @@ The C version includes `<unistdio.h>` (unused), so it needs `libunistring` heade
 ```sh
 make disk            # C version -> build/c/disk
 make disk IMPL=rs    # Rust version -> build/rs/disk
-make install BLOCKS=disk
+make install BLOCKS=disk     # Install the C version
+make install BLOCKS=disk:rs  # or the Rust one
 ```
 
 i3blocks entry:

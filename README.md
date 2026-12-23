@@ -181,7 +181,7 @@ Other rooms: [`gallery/`](gallery/README.md) (the full catalogue), [`arena/`](ar
 
 ## Quick start
 
-You need GNU `make`, `gcc` and `json-c` for this one:
+You need GNU `make`, `gcc`, `json-c` and glibc 2.38 or newer for this one. It reads the CPU frequency from `/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq` and crashes where that file is missing, as in many virtual machines; `make cpu IMPL=rs` shows `0` there instead.
 
 ```sh
 git clone https://github.com/PsychedelicShayna/bunny-i3blocks
@@ -211,7 +211,7 @@ make cpu IMPL=rs                       # Build the same piece in Rust
 make build BLOCKS="cpu:c volume:rs"    # Build a selection, picking each version
 make build SKIP="gpu eva"              # Build everything except these
 make install BLOCKS="cpu:c volume:rs"  # Same choices, then copy to BLOCK_DIR
-make test                              # Rust tests, arena suite, old C test compile check
+make test                              # Rust tests, arena suite, old C tests compile, excerpts match
 ```
 
 - `IMPL` defaults to `c`. A room without a C version builds the one it has.
@@ -221,24 +221,26 @@ make test                              # Rust tests, arena suite, old C test com
 
 ### Requirements
 
-- **Core (C):** GNU `make`, `gcc` (or `clang`), and `json-c`.
+- **Core (C):** GNU `make`, `gcc` (or `clang`), `json-c`, and glibc 2.38 or newer (for `strlcat` and `wcslcat`).
 - **Per-block C headers and libraries:**
-  - `gpu`: NVML (NVIDIA driver and `nvml.h`; set `NVML_CFLAGS`/`NVML_LIBS` if `pkg-config` does not know where yours live).
+  - `gpu`: `nvml.h`, which comes with the CUDA toolkit, and `libnvidia-ml`, which comes with the NVIDIA driver (set `NVML_CFLAGS`/`NVML_LIBS` if `pkg-config` does not know where yours live).
   - `netip` and `weather`: `libcurl`.
-  - `disk`, `netip`, and `make test`: `libunistring` headers (`<unistdio.h>`, `<unistr.h>`).
+  - `disk` and `netip`: `libunistring` headers (`<unistdio.h>`, `<unistr.h>`).
   - `netip`: DPDK headers (`<rte_common.h>` is included and never appears to be used).
   - `volume`: `wpctl` (WirePlumber) at runtime.
-- **Rust:** Cargo (edition 2024).
+- **Rust:** Cargo (edition 2024), and `libnvidia-ml` for `gpu`.
+- **`make test`:** all of the Rust requirements, `json-c`, the `libunistring` headers and Python 3. It builds the Rust `gpu` too, so it needs `libnvidia-ml` even if you skip that room. Without it, `make -C arena test` and `make -C shared test` still run.
 - **Python:** Python 3 for `moon`, and for `xorg-clients`'s helper (`check-xorg-clients`, which also loads `libX11.so.6` and `libXRes.so.1`).
 - **Fonts:** a Nerd Font for the icons.
 
 ## C and Rust side by side
 
-Both versions were run side by side and print the same thing, except:
+Run side by side, both versions printed the same thing except where listed here. The last two came from reading the code, so there may be more:
 
 - Where the C prints uninitialised memory (`gpu`, `disk`, `netip`), the Rust prints `0` or `N/A`.
 - At `0%` GPU load, the C prints no digit (`%2.u`); the Rust prints `0`.
 - The Rust `datetime` block also shows the temperature.
+- `color.h` still has a debugging `printf` for values at or past the middle threshold. If a C block's first reading is that high (GPU at 60 °C, CPU at 50%, 64 GiB of memory in use), it prints before any `wprintf` does, glibc settles on narrow output, and every `wprintf` after that fails: the block stays silent until it is restarted. The Rust has no such line.
 - Right-clicking a collapsed `volume` block expands the slider in C, and stays collapsed in Rust.
 
 ## Rust library

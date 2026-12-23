@@ -11,7 +11,8 @@ The chart scales dynamically using what Shayna named *temperature* in `shared/sr
 ```sh
 make cpu             # C version -> build/c/cpu
 make cpu IMPL=rs     # Rust version -> build/rs/cpu
-make install BLOCKS=cpu
+make install BLOCKS=cpu     # Install the C version
+make install BLOCKS=cpu:rs  # or the Rust one
 ```
 
 i3blocks entry:

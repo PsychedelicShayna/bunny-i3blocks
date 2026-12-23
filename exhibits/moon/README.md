@@ -21,7 +21,7 @@ make moon
 make install BLOCKS=moon
 ```
 
-`src/py/moon.py` has no `#!` line. Running it directly hands it to the shell, where `import math` turns out to be ImageMagick's screenshot tool waiting for you to click a window. `make` adds `#!/usr/bin/env python3` to its copy in `build/py/moon`.
+`src/py/moon.py` has no `#!` line. Made executable and run as it is, it goes to the shell, where `import math` turns out to be ImageMagick's screenshot tool waiting for you to click a window. `make` adds `#!/usr/bin/env python3` to its copy in `build/py/moon`.
 
 ## On the wall
 

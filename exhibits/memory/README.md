@@ -11,7 +11,8 @@ The C version pulls all three values from `/proc/meminfo` in a single `fscanf`. 
 ```sh
 make memory          # C version -> build/c/memory
 make memory IMPL=rs  # Rust version -> build/rs/memory
-make install BLOCKS=memory
+make install BLOCKS=memory     # Install the C version
+make install BLOCKS=memory:rs  # or the Rust one
 ```
 
 i3blocks entry:

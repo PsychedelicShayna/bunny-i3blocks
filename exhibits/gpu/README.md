@@ -6,13 +6,14 @@ Polls GPU 0 through NVIDIA's NVML library once a second and displays utilisation
 
 ## Build and install
 
-Needs the NVIDIA driver (`libnvidia-ml`) and `nvml.h` for C. Override `NVML_CFLAGS` and `NVML_LIBS` if `pkg-config` does not know where yours live:
+Both versions link against `libnvidia-ml`, which comes with the NVIDIA driver; the C also needs `nvml.h`. Override `NVML_CFLAGS` and `NVML_LIBS` if `pkg-config` does not know where yours live:
 
 ```sh
 make gpu
 make gpu NVML_CFLAGS=-I/opt/cuda/include NVML_LIBS=-lnvidia-ml
 make gpu IMPL=rs
-make install BLOCKS=gpu
+make install BLOCKS=gpu     # Install the C version
+make install BLOCKS=gpu:rs  # or the Rust one
 ```
 
 i3blocks entry:
@@ -80,4 +81,5 @@ gpu_metrics_t sample_gpu(void)
     ret.utilization = use.gpu;
     ret.memoryusage = use.memory;
 
+    return ret;
 ```

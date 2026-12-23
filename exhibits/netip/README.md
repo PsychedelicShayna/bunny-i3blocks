@@ -13,7 +13,8 @@ The C version needs `libcurl`, `libunistring` headers (`<unistdio.h>`, `<unitype
 ```sh
 make netip           # C version -> build/c/netip
 make netip IMPL=rs   # Rust version -> build/rs/netip
-make install BLOCKS=netip
+make install BLOCKS=netip     # Install the C version
+make install BLOCKS=netip:rs  # or the Rust one
 ```
 
 i3blocks entry:

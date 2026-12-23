@@ -16,7 +16,8 @@ Requires `wpctl` (WirePlumber) at runtime.
 ```sh
 make volume          # C version -> build/c/volume
 make volume IMPL=rs  # Rust version -> build/rs/volume
-make install BLOCKS=volume
+make install BLOCKS=volume     # Install the C version
+make install BLOCKS=volume:rs  # or the Rust one
 ```
 
 i3blocks entry:

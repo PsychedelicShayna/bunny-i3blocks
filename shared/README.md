@@ -4,11 +4,11 @@ The common plumbing behind the rooms: Shayna's C headers, the `bnuuy-rustblocks`
 
 ## What lives here
 
-- **`block.mk`**: shared GNU Make rules included by every room. Keeps Shayna's warning flags, passes `-DJSON_MACROS=` so the untouched C builds, copies `private.h.example` to `private.h` if absent, builds Rust via Cargo, and prepends a Python 3 shebang to script copies.
+- **`block.mk`**: shared GNU Make rules included by every room. Keeps Shayna's warning flags, passes `-DJSON_MACROS=` so the untouched C builds, copies `private.h.example` to `private.h` if absent and needed, builds Rust via Cargo, and prepends a Python 3 shebang to script copies.
 - **`src/c/`**: `pango.h`, `braille.h`, `i3bar.h`, `common.h`, `meteo.h`, `color/` (Gruvbox palette and gradient interpolation), `private.h.example` (Null Island coordinates), and `unused/pango.h` (the retired arena-backed Pango string builder).
 - **`src/rs/`**: `lib.rs` (shared library code and unit tests for the Rust blocks) and `anim.rs` (the 4-row braille canvas and mood creatures previewed by [`creatures`](../exhibits/creatures/README.md), plus `lerp_color`, which `eva` borrows).
 - **`docs/`**: [`braille-table.md`](docs/braille-table.md), [`json_example.json`](docs/json_example.json), and `reference/*.stdout` captures from the blocks.
-- **`tests/rs/smoke.rs`**: checks that the Rust blocks emit one valid JSON line under `RUSTBLOCKS_ONCE=1 RUSTBLOCKS_NO_NET=1`.
+- **`tests/rs/smoke.rs`**: checks that the eight blocks translated from C each print one line of JSON with a `full_text` string under `RUSTBLOCKS_ONCE=1 RUSTBLOCKS_NO_NET=1`.
 
 ## Shayna's C tests
 
