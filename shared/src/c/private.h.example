@@ -1,0 +1,7 @@
+// The weather needs to know where you are. Copy this file to private.h and put
+// your own coordinates in it. git ignores private.h. Keep whatever you compile
+// from it to yourself too: the numbers end up inside the binary.
+//
+// These are the coordinates of Null Island.
+#define LOCATION1_LAT 0.0
+#define LOCATION1_LON 0.0
