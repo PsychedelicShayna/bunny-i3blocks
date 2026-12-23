@@ -3,7 +3,10 @@
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 OUT  := $(ROOT)/build/shared
-CC   ?= gcc
+
+ifeq ($(origin CC),default)
+CC := gcc
+endif
 
 INCLUDES := -Isrc/c -I$(ROOT)/arena/src/c -I$(ROOT)/exhibits/cpu/src/c/unused
 LIBS     := -ljson-c -lm

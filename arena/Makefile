@@ -2,7 +2,10 @@
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 OUT  := $(ROOT)/build/arena
-CC   ?= gcc
+
+ifeq ($(origin CC),default)
+CC := gcc
+endif
 
 .PHONY: test
 test: $(OUT)/mega_test
