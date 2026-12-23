@@ -165,7 +165,7 @@ void concat_toblock(i3bar_block_t* block, ...)
 
 All 256 eight-dot braille characters in one concatenated wide string literal, arranged by high and low nibble so any byte maps directly to its glyph. As Shayna wrote in `shared/docs/braille-table.md`, *"took me hours to lay out the numerically mapped one into a logical mapping"*.
 
-[`shared/src/c/braille.h:32-51`](../shared/src/c/braille.h#L32-L51) · committed 2025-12-29
+[`shared/src/c/braille.h:32-50`](../shared/src/c/braille.h#L32-L50) · committed 2025-12-29
 
 ```c
 const wchar_t BRAILLE_TABLE[257] = {
@@ -187,7 +187,6 @@ const wchar_t BRAILLE_TABLE[257] = {
     /*E*/ "⢰⢱⢲⢳⢴⢵⢶⢷⣰⣱⣲⣳⣴⣵⣶⣷"
     /*F*/ "⢸⢹⢺⢻⢼⢽⢾⢿⣸⣹⣺⣻⣼⣽⣾⣿"
 };
-
 ```
 
 ### Chart Masks
@@ -361,7 +360,7 @@ void _curl_recv_ip(const void* data, ulong size, ulong n, struct in_addr* out)
 ```
 
 ### Life After `return 0;`
-*Unreachable `while(1)` loop, 32 lines (30 of them comments; first 9 lines shown).*
+*Unreachable `while(1)` loop, 32 lines (30 of them comments; the first 8 shown, after the `return`).*
 
 `main()` calls `output()`, which loops for ever, returns `0`, and then opens an infinite loop whose entire body is commented out.
 

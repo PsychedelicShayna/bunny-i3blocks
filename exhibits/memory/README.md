@@ -27,11 +27,11 @@ format=json
 ## On the wall
 
 ### One-Shot `/proc/meminfo`
-*Single `fscanf` over three lines, 18 lines.*
+*Single `fscanf` over three lines, 17 lines.*
 
 Assumes `MemTotal`, `MemFree`, and `MemAvailable` will always arrive in that order at the top of `/proc/meminfo`.
 
-[`exhibits/memory/src/c/memory.c:22-39`](src/c/memory.c#L22-L39) · committed 2025-12-23 to 2026-01-07
+[`exhibits/memory/src/c/memory.c:22-38`](src/c/memory.c#L22-L38) · committed 2025-12-23 to 2026-01-07
 
 ```c
 memory_sample_t sample_memory(void)
@@ -51,5 +51,4 @@ memory_sample_t sample_memory(void)
     fclose(f);
     return ret;
 }
-
 ```

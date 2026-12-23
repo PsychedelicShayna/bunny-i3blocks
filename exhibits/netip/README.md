@@ -35,7 +35,7 @@ When the machine is offline, `_curl_recv_ip` never runs, leaving `struct in_addr
 ### What Happens When It Fails
 *Seven-line `void` callback registered with libcurl.*
 
-Even when the network is up, libcurl expects a write callback to return the number of bytes it consumed; returning `void` means every public IP fetch depends on whatever happens to remain in the return register after `inet_addr`.
+Even when the network is up, libcurl expects a write callback to return the number of bytes it consumed; `_curl_recv_ip` returns `void`, so whether libcurl calls the transfer a success depends on whatever happens to remain in the return register after `inet_addr`. The address is stored by then, and nobody asks libcurl how it went.
 
 [`exhibits/netip/src/c/netip.c:167-173`](src/c/netip.c#L167-L173) · committed 2026-01-10
 

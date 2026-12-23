@@ -84,7 +84,7 @@ A GNU statement expression that formats wide Pango markup inline for `i3bcat`. T
 
 Every 8-dot Unicode braille character packed into a single concatenated wide string literal so any byte indexes straight to its glyph. Shayna noted in `shared/docs/braille-table.md` that laying out the logical mapping from the numerical one took hours.
 
-[`shared/src/c/braille.h:32-51`](shared/src/c/braille.h#L32-L51) · committed 2025-12-29
+[`shared/src/c/braille.h:32-50`](shared/src/c/braille.h#L32-L50) · committed 2025-12-29
 
 ```c
 const wchar_t BRAILLE_TABLE[257] = {
@@ -106,7 +106,6 @@ const wchar_t BRAILLE_TABLE[257] = {
     /*E*/ "⢰⢱⢲⢳⢴⢵⢶⢷⣰⣱⣲⣳⣴⣵⣶⣷"
     /*F*/ "⢸⢹⢺⢻⢼⢽⢾⢿⣸⣹⣺⣻⣼⣽⣾⣿"
 };
-
 ```
 
 ### The Reassembled Date
@@ -217,7 +216,7 @@ make test                              # Rust tests, arena suite, old C tests co
 - `IMPL` defaults to `c`. A room without a C version builds the one it has.
 - `BUILD=release` turns on `-O3` for the C builds.
 - Outputs go to `build/<version>/<name>`. There is no `make clean`: delete `build/` and `target/`.
-- [`config`](config) in the root is Shayna's own config. It expects i3blocks to be started from its folder.
+- [`config`](config) in the root is Shayna's own config. It expects i3blocks to be started from its folder and the blocks in `blocks/` beside it: `make install BLOCK_DIR=blocks`.
 
 ### Requirements
 
@@ -241,7 +240,7 @@ Run side by side, both versions printed the same thing except where listed here.
 - Where a file the C reads is missing (the frequency file for `cpu`, the drive's `stat` for `disk`), the C crashes; the Rust shows `0`.
 - At `0%` GPU load, the C prints no digit (`%2.u`); the Rust prints `0`.
 - The Rust `datetime` block also shows the temperature.
-- `color.h` still has a debugging `printf` for values at or past the middle threshold. If a C block's first reading is that high (GPU at 60 °C, CPU at 50%, 64 GiB of memory in use), it prints before any `wprintf` does, glibc settles on narrow output, and every `wprintf` after that fails: the block stays silent until it is restarted. The Rust has no such line.
+- `color.h` still has a debugging `printf` for values at or past the middle threshold. If a C block's first reading is that high (GPU at 60 °C, CPU at 50%, 64 GiB of memory in use), it prints before any `wprintf` does, glibc settles on narrow output, and every `wprintf` after that fails: the block shows nothing on the bar until it is restarted. The Rust has no such line.
 - Right-clicking a collapsed `volume` block expands the slider in C, and stays collapsed in Rust.
 
 ## Rust library
