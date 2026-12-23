@@ -4,7 +4,9 @@ A small working museum of status bar blocks for [i3blocks](https://github.com/vi
 
 Just want a block? Jump straight to [Quick start](#quick-start).
 
-<!-- The gallery picture hangs here. -->
+![A museum visitor stands between two paintings: a large dark canvas lettered with a table that is almost entirely NULL, and a scorched canvas splattered with yellow and orange paint, with a small unimpressed face.](gallery/tagmap-cstr.jpg)
+
+*Left: `TAGMAP_CSTR`, [`shared/src/c/pango.h`](shared/src/c/pango.h#L16-L39), lines 16 to 39. 257 entries, 9 in use. The picture was generated; the code on the canvas is Shayna's, line for line.*
 
 ## Selected works
 
