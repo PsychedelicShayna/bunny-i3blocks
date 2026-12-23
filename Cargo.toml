@@ -58,3 +58,7 @@ required-features = ["net"]
 [[bin]]
 name = "eva"
 path = "exhibits/eva/src/rs/main.rs"
+
+[[bin]]
+name = "xorg-clients"
+path = "exhibits/xorg-clients/src/rs/main.rs"

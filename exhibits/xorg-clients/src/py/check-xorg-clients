@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+
+import ctypes
+import os
+import re
+import sys
+from pathlib import Path
+
+
+def fail(message: str) -> "None":
+    print(f"check-xorg-clients: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+
+def local_display() -> tuple[str, str]:
+    display = os.environ.get("DISPLAY", "")
+    match = re.fullmatch(r":(\d+)(?:\.\d+)?", display)
+    if not match:
+        fail("DISPLAY must name a local X server (for example, :0)")
+    return display, match.group(1)
+
+
+def matching_xorg(display_number: str) -> list[str]:
+    display_arg = f":{display_number}"
+    lock_path = Path(f"/tmp/.X{display_number}-lock")
+    try:
+        pid_text = lock_path.read_text(encoding="ascii").strip()
+    except (FileNotFoundError, PermissionError, UnicodeError):
+        fail(f"cannot read the X server lock for {display_arg}")
+    if not pid_text.isdigit() or int(pid_text) <= 0:
+        fail(f"invalid X server PID in {lock_path}")
+
+    try:
+        raw = Path(f"/proc/{pid_text}/cmdline").read_bytes()
+    except (FileNotFoundError, PermissionError, ProcessLookupError):
+        fail(f"cannot inspect the X server process for {display_arg}")
+    args = [part.decode("utf-8", "surrogateescape") for part in raw.split(b"\0") if part]
+    if (
+        not args
+        or Path(args[0]).name not in {"Xorg", "X"}
+        or display_arg not in args
+    ):
+        fail(f"X server lock for {display_arg} does not identify its Xorg process")
+    return args
+
+
+def option_value(args: list[str], option: str) -> str | None:
+    try:
+        index = args.index(option)
+    except ValueError:
+        return None
+    if index + 1 >= len(args):
+        fail(f"active Xorg has {option} without a value")
+    return args[index + 1]
+
+
+def parse_positive_int(value: str, source: str) -> int:
+    try:
+        parsed = int(value, 10)
+    except ValueError:
+        fail(f"invalid client limit from {source}: {value!r}")
+    if parsed <= 0:
+        fail(f"non-positive client limit from {source}: {parsed}")
+    return parsed
+
+
+def runtime_max(args: list[str], display_number: str) -> int:
+    configured = option_value(args, "-maxclients")
+    if configured is not None:
+        return parse_positive_int(configured, "Xorg command line")
+
+    logfile = option_value(args, "-logfile")
+    if logfile is not None:
+        log_paths = [Path(logfile.replace("%s", display_number))]
+    else:
+        log_paths = [
+            Path(f"/var/log/Xorg.{display_number}.log"),
+            Path.home() / f".local/share/xorg/Xorg.{display_number}.log",
+        ]
+
+    pattern = re.compile(rb"Max clients allowed:\s*(\d+)")
+    for path in log_paths:
+        try:
+            data = path.read_bytes()
+        except (FileNotFoundError, PermissionError, IsADirectoryError):
+            continue
+        matches = pattern.findall(data)
+        if matches:
+            return parse_positive_int(matches[-1].decode("ascii"), str(path))
+
+    fail("active Xorg client limit was not found in its command line or log")
+
+
+def xres_client_count(display: str) -> int:
+    try:
+        x11 = ctypes.CDLL("libX11.so.6")
+        xres = ctypes.CDLL("libXRes.so.1")
+    except OSError as error:
+        fail(f"cannot load X11/XRes libraries: {error}")
+
+    x11.XOpenDisplay.argtypes = [ctypes.c_char_p]
+    x11.XOpenDisplay.restype = ctypes.c_void_p
+    x11.XCloseDisplay.argtypes = [ctypes.c_void_p]
+    x11.XCloseDisplay.restype = ctypes.c_int
+    x11.XFree.argtypes = [ctypes.c_void_p]
+    x11.XFree.restype = ctypes.c_int
+    xres.XResQueryExtension.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_int),
+    ]
+    xres.XResQueryExtension.restype = ctypes.c_int
+    xres.XResQueryClients.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_int),
+        ctypes.POINTER(ctypes.c_void_p),
+    ]
+    xres.XResQueryClients.restype = ctypes.c_int
+
+    connection = x11.XOpenDisplay(display.encode("ascii"))
+    if not connection:
+        fail(f"cannot open X display {display}")
+
+    clients = ctypes.c_void_p()
+    try:
+        event_base = ctypes.c_int()
+        error_base = ctypes.c_int()
+        if not xres.XResQueryExtension(
+            connection, ctypes.byref(event_base), ctypes.byref(error_base)
+        ):
+            fail("X-Resource extension is unavailable")
+
+        queried = ctypes.c_int()
+        if not xres.XResQueryClients(
+            connection, ctypes.byref(queried), ctypes.byref(clients)
+        ):
+            fail("XResQueryClients failed")
+        if queried.value < 1:
+            fail(f"XRes returned nonsensical client count {queried.value}")
+        return queried.value - 1
+    finally:
+        if clients.value:
+            x11.XFree(clients)
+        x11.XCloseDisplay(connection)
+
+
+def main() -> None:
+    display, display_number = local_display()
+    args = matching_xorg(display_number)
+    maximum = runtime_max(args, display_number)
+    count = xres_client_count(display)
+    if count > maximum:
+        fail(f"XRes client count {count} exceeds runtime limit {maximum}")
+    percent = count * 100 // maximum
+    print(f"{count}/{maximum}/{percent}%")
+
+
+if __name__ == "__main__":
+    main()
