@@ -178,9 +178,11 @@ Other rooms: [`gallery/`](gallery/README.md) (the full catalogue), [`arena/`](ar
 
 ## Quick start
 
-You need GNU `make`, `gcc` and `json-c` for this one. From the repository root:
+You need GNU `make`, `gcc` and `json-c` for this one:
 
 ```sh
+git clone https://github.com/PsychedelicShayna/bunny-i3blocks
+cd bunny-i3blocks
 make cpu
 make install BLOCKS=cpu
 ```
