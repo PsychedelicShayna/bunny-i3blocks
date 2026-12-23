@@ -72,7 +72,7 @@ $(HOW): how
 
 $(OUT)/c/$(NAME): src/c/$(NAME).c $(filter-out $(WORK)/private.h,$(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h)) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
 	@mkdir -p $(@D)
-	$(CC) $(NEEDED) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
+	$(CC) $(NEEDED) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@.$$$$ $(LDFLAGS) $(C_LIBS) && mv $@.$$$$ $@
 
 # Cargo knows better than make what is out of date.
 .PHONY: $(OUT)/rs/$(NAME)
