@@ -8,6 +8,7 @@ SKIP   ?=
 # The version to use when a name does not say. A piece without it uses its own.
 IMPL   ?= c
 
+CARGO     ?= cargo
 BLOCK_DIR ?= $(HOME)/.config/i3blocks/blocks
 # The rooms run in their own directory, so a relative path has to be settled here.
 # Not every shell expands the ~ in BLOCK_DIR=~/blocks, and nobody wants a folder
@@ -33,10 +34,11 @@ help:
 	@printf '%s\n' \
 		'make list                              Every piece and the versions it comes in' \
 		'make cpu                               Build one piece' \
-		'make build BLOCKS="cpu volume"         Build a selection' \
-		'make build SKIP="gpu weather"          Build everything except these' \
+		'make cpu IMPL=rs                       The same piece, in Rust' \
+		'make build BLOCKS="cpu:c volume:rs"    Build a selection, choosing the version of each' \
+		'make build SKIP="gpu eva"              Build everything except these' \
 		'make install ...                       The same choices, then copy them to BLOCK_DIR' \
-		'make test                              Run the tests' \
+		'make test                              Run the tests. SKIP=gpu does without the NVIDIA library' \
 		'' \
 		'Builds go to build/<version>/<name>. Delete build/ and target/ to start over.' \
 		'BLOCK_DIR is $(BLOCK_DIR)' \
@@ -59,5 +61,6 @@ $(ROOMS):
 	@$(MAKE) --no-print-directory build BLOCKS=$@
 
 test:
+	$(CARGO) test $(if $(filter gpu,$(SKIP)),--no-default-features --features net)
 	@$(MAKE) --no-print-directory -C arena test
 	@$(MAKE) --no-print-directory -C shared test

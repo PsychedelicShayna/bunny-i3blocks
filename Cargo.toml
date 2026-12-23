@@ -1,0 +1,77 @@
+[package]
+name = "bnuuy-rustblocks"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license-file = "LICENSE"
+publish = false
+autobins = false
+autotests = false
+
+[lib]
+path = "shared/src/rs/lib.rs"
+
+[dependencies]
+libc = "0.2"
+minreq = { version = "2.14.1", default-features = false, features = ["https"], optional = true }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+[features]
+default = ["net", "nvml"]
+net = ["dep:minreq"]
+# Links libnvidia-ml, which only machines with an NVIDIA card have.
+nvml = []
+
+[[bin]]
+name = "cpu"
+path = "exhibits/cpu/src/rs/main.rs"
+
+[[bin]]
+name = "gpu"
+path = "exhibits/gpu/src/rs/main.rs"
+required-features = ["nvml"]
+
+[[bin]]
+name = "memory"
+path = "exhibits/memory/src/rs/main.rs"
+
+[[bin]]
+name = "disk"
+path = "exhibits/disk/src/rs/main.rs"
+
+[[bin]]
+name = "volume"
+path = "exhibits/volume/src/rs/main.rs"
+
+[[bin]]
+name = "netip"
+path = "exhibits/netip/src/rs/main.rs"
+required-features = ["net"]
+
+[[bin]]
+name = "datetime"
+path = "exhibits/datetime/src/rs/main.rs"
+required-features = ["net"]
+
+[[bin]]
+name = "weather"
+path = "exhibits/weather/src/rs/main.rs"
+required-features = ["net"]
+
+[[bin]]
+name = "eva"
+path = "exhibits/eva/src/rs/main.rs"
+
+[[bin]]
+name = "xorg-clients"
+path = "exhibits/xorg-clients/src/rs/main.rs"
+
+[[bin]]
+name = "anim-preview"
+path = "exhibits/creatures/src/rs/main.rs"
+
+[[test]]
+name = "smoke"
+path = "shared/tests/rs/smoke.rs"
+required-features = ["net"]

@@ -8,6 +8,7 @@
 #   RS_FEATURES Cargo features for the Rust version
 #   RS_BIN      the Cargo binary, when it is not called NAME
 #   PY_SCRIPT   the script, for a Python version
+#   BLOCK_HELPER a script the block runs, installed beside it
 
 ROOT := $(abspath $(dir $(lastword $(MAKEFILE_LIST)))/..)
 OUT  := $(ROOT)/build
@@ -90,3 +91,4 @@ $(OUT)/py/$(NAME): $(PY_SCRIPT)
 
 install: build
 	$(INSTALL) -Dm0755 $(OUT)/$(IMPL)/$(NAME) $(BLOCK_DIR)/$(NAME)
+	$(if $(BLOCK_HELPER),$(INSTALL) -Dm0755 $(BLOCK_HELPER) $(BLOCK_DIR)/$(notdir $(BLOCK_HELPER)))
