@@ -14,7 +14,7 @@ interval=3600
 
 ## Build and install
 
-Requires Python 3.
+Requires Python 3.9 or newer.
 
 ```sh
 make moon

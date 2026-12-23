@@ -225,12 +225,12 @@ make test                              # Rust tests, arena suite, old C tests co
 - **Per-block C headers and libraries:**
   - `gpu`: `nvml.h`, which comes with the CUDA toolkit, and `libnvidia-ml`, which comes with the NVIDIA driver (set `NVML_CFLAGS`/`NVML_LIBS` if `pkg-config` does not know where yours live).
   - `netip` and `weather`: `libcurl`.
-  - `disk` and `netip`: `libunistring` headers (`<unistdio.h>`, `<unistr.h>`).
+  - `disk` and `netip`: `libunistring` headers (`<unistdio.h>`, and `<unitypes.h>` for `netip`).
   - `netip`: DPDK headers (`<rte_common.h>` is included and never appears to be used).
   - `volume`: `wpctl` (WirePlumber) at runtime.
-- **Rust:** Cargo (edition 2024), and `libnvidia-ml` for `gpu`.
-- **`make test`:** all of the Rust requirements, `json-c`, the `libunistring` headers and Python 3. It builds the Rust `gpu` too, so it needs `libnvidia-ml` even if you skip that room. Without it, `make -C arena test` and `make -C shared test` still run.
-- **Python:** Python 3 for `moon`, and for `xorg-clients`'s helper (`check-xorg-clients`, which also loads `libX11.so.6` and `libXRes.so.1`).
+- **Rust:** Rust 1.88 or newer with Cargo, and `libnvidia-ml` for `gpu`.
+- **`make test`:** all of the Rust requirements, `json-c`, the `libunistring` headers and Python 3.9 or newer. `make test SKIP=gpu` does without `libnvidia-ml`.
+- **Python:** 3.9 or newer for `moon`, and 3.10 or newer for `xorg-clients`'s helper (`check-xorg-clients`, which also loads `libX11.so.6` and `libXRes.so.1`).
 - **Fonts:** a Nerd Font for the icons.
 
 ## C and Rust side by side

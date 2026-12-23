@@ -2,7 +2,7 @@
 
 **Versions:** `c` (default), `rs`
 
-Plots CPU usage as 32 scrolling braille characters (two `/proc/stat` samples per character, 64 samples of history), coloured cell by cell from green (`10%`) through orange (`50%`) to red (`100%`), followed by the current percentage and `cpu0` frequency in GHz.
+Plots CPU usage as 32 scrolling braille characters (two usage measurements per character, 64 of history), coloured cell by cell from green (`10%`) through orange (`50%`) to red (`100%`), followed by the current percentage and `cpu0` frequency in GHz.
 
 The chart scales dynamically using what Shayna named *temperature* in `shared/src/c/braille.h`: the ceiling rises quickly on spikes (`heat_rate = 0.9`) and cools down slowly afterwards (`cool_rate = 0.05`).
 

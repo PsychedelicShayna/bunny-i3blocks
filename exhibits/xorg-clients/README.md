@@ -8,7 +8,7 @@ The helper finds the server's client limit from its command line or log and quer
 
 ## Build and install
 
-Requires Cargo for the block, plus Python 3, `libX11.so.6`, and `libXRes.so.1` for the helper.
+Requires Cargo for the block, plus Python 3.10 or newer, `libX11.so.6`, and `libXRes.so.1` for the helper.
 
 ```sh
 make xorg-clients
