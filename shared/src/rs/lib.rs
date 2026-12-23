@@ -1201,7 +1201,11 @@ pub mod weather {
             return None;
         }
 
-        let (latitude, longitude) = location()?;
+        let Some((latitude, longitude)) = location() else {
+            static ONCE: std::sync::Once = std::sync::Once::new();
+            ONCE.call_once(|| eprintln!("no weather: set WEATHER_LAT and WEATHER_LON"));
+            return None;
+        };
         let url = format!(
             "https://api.open-meteo.com/v1/forecast/?latitude={latitude:.7}&longitude={longitude:.6}&current=temperature_2m",
         );
