@@ -15,12 +15,12 @@ make xorg-clients
 make install BLOCKS=xorg-clients
 ```
 
-`make install` installs **only** the `xorg-clients` binary. Put [`src/py/check-xorg-clients`](src/py/check-xorg-clients) on `PATH` or point `XORG_CLIENTS_HELPER` at it:
+`make install` puts the helper, [`src/py/check-xorg-clients`](src/py/check-xorg-clients), beside the block, which looks there first and then on `PATH`. To keep it somewhere else, set `XORG_CLIENTS_HELPER` in the entry:
 
 ```ini
 [XorgClients]
 command=$HOME/.config/i3blocks/blocks/xorg-clients
-XORG_CLIENTS_HELPER=/path/to/check-xorg-clients
+# XORG_CLIENTS_HELPER=/path/to/check-xorg-clients
 interval=persist
 format=json
 ```
