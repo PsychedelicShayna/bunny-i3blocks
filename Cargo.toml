@@ -20,3 +20,37 @@ serde_json = "1.0.150"
 default = ["net"]
 net = ["dep:minreq"]
 
+[[bin]]
+name = "cpu"
+path = "exhibits/cpu/src/rs/main.rs"
+
+[[bin]]
+name = "gpu"
+path = "exhibits/gpu/src/rs/main.rs"
+
+[[bin]]
+name = "memory"
+path = "exhibits/memory/src/rs/main.rs"
+
+[[bin]]
+name = "disk"
+path = "exhibits/disk/src/rs/main.rs"
+
+[[bin]]
+name = "volume"
+path = "exhibits/volume/src/rs/main.rs"
+
+[[bin]]
+name = "netip"
+path = "exhibits/netip/src/rs/main.rs"
+required-features = ["net"]
+
+[[bin]]
+name = "datetime"
+path = "exhibits/datetime/src/rs/main.rs"
+required-features = ["net"]
+
+[[bin]]
+name = "weather"
+path = "exhibits/weather/src/rs/main.rs"
+required-features = ["net"]

@@ -1,5 +1,5 @@
 NAME  := volume
-IMPLS := c
+IMPLS := c rs
 C_LIBS := -lm -ljson-c
 PRIVATE := yes
 
