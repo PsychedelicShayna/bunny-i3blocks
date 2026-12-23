@@ -48,7 +48,7 @@ CFLAGS += $(if $(filter release,$(BUILD)),-O3,$(DEBUG_FLAGS))
 # color.h includes common.h before i3bar.h gets to define JSON_MACROS, and the
 # include guard makes that final. Defining it here gives i3bar.h its macros
 # without touching the C.
-CPPFLAGS += -I$(WORK) -DJSON_MACROS= -DUSLEEPFOR=1000000
+NEEDED := -I$(WORK) -DJSON_MACROS= -DUSLEEPFOR=1000000
 
 .PHONY: all build install
 all: build
@@ -67,12 +67,12 @@ HOW := $(OUT)/how/$(NAME)
 how:
 $(HOW): how
 	@mkdir -p $(@D)
-	@printf '%s\n' '$(subst ','\'',$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.$$$$; \
+	@printf '%s\n' '$(subst ','\'',$(CC) $(NEEDED) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.$$$$; \
 	if cmp -s $@.$$$$ $@; then rm $@.$$$$; else mv $@.$$$$ $@; fi
 
 $(OUT)/c/$(NAME): src/c/$(NAME).c $(filter-out $(WORK)/private.h,$(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h)) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
 	@mkdir -p $(@D)
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
+	$(CC) $(NEEDED) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
 
 # Cargo knows better than make what is out of date.
 .PHONY: $(OUT)/rs/$(NAME)
