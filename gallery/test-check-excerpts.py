@@ -38,6 +38,10 @@ class Frames(unittest.TestCase):
         self.assertEqual(self.problems(GOOD.replace("```c", "```c ") + GOOD), [None, None])
         self.crooked(GOOD.replace("```c", "```c ").replace("one", "two") + GOOD, "does not match")
 
+    def test_a_close_that_does_not_close(self):
+        for close in ("    ```", "``` `", "``"):
+            self.crooked(GOOD.removesuffix("```\n") + close + "\nwrong\n```\n", "does not match")
+
     def test_windows_line_endings(self):
         self.crooked(GOOD.replace("\n", "\r\n"), "does not match")
 

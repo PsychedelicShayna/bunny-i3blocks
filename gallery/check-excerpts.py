@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LABEL = re.compile(rb"^\[`([^`:]+):(\d+)(?:-(\d+))?`\]\(([^)#]+)#L(\d+)(?:-L(\d+))?\)")
 LIKE_A_LABEL = re.compile(rb"^\s*\[`[^`]*:\d")
+CLOSE = re.compile(rb"^ {0,3}(`{3,}|~{3,})[ \t]*\r?$")
 FENCE = re.compile(rb"^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
 SOURCE = {b"c", b"h", b"py", b"python", b"pl", b"perl", b"lua"}
 SKIP = {"build", "target", ".git"}
@@ -52,7 +53,7 @@ def check(page, root=ROOT):
             i += 1
             continue
         end = i + 1
-        while end < len(lines) and not (lines[end].strip().startswith(fence[1]) and not lines[end].strip(fence[1][:1] + b" \t\r")):
+        while end < len(lines) and not ((close := CLOSE.match(lines[end])) and close[1].startswith(fence[1])):
             end += 1
         if end == len(lines):
             yield i + 1, "a code fence that never closes"
