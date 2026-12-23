@@ -1,0 +1,22 @@
+[package]
+name = "bnuuy-rustblocks"
+version = "0.1.0"
+edition = "2024"
+license-file = "LICENSE"
+publish = false
+autobins = false
+autotests = false
+
+[lib]
+path = "shared/src/rs/lib.rs"
+
+[dependencies]
+libc = "0.2"
+minreq = { version = "2.14.1", default-features = false, features = ["https"], optional = true }
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.150"
+
+[features]
+default = ["net"]
+net = ["dep:minreq"]
+
