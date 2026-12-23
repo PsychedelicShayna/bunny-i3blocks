@@ -57,9 +57,8 @@ fn block_binaries_emit_single_json_object() {
 #[test]
 fn volume_emits_with_open_stdin() {
     let (_, exe) = bin!("volume");
-    let command = format!("sleep 2 | \"{}\"", exe);
     let output = Command::new("timeout")
-        .args(["4s", "bash", "-c", &command])
+        .args(["4s", "bash", "-c", "sleep 2 | \"$1\"", "bash", exe])
         .env("RUSTBLOCKS_ONCE", "1")
         .env("RUSTBLOCKS_NO_NET", "1")
         .output()
