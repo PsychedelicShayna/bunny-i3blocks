@@ -64,4 +64,5 @@ test:
 	$(CARGO) test $(if $(filter gpu,$(SKIP)),--no-default-features --features net)
 	@$(MAKE) --no-print-directory -C arena test
 	@$(MAKE) --no-print-directory -C shared test
+	python3 gallery/test-check-excerpts.py
 	python3 gallery/check-excerpts.py
