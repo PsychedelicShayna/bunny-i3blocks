@@ -6,6 +6,8 @@ Reports 1-second read (`↑`) and write (`↓`) rates for `nvme0n1` alongside us
 
 If `/mnt/alias/m2/` does not exist on your machine, the C version does not stop to check `get_disk_usage`'s `-1` return value and prints whatever happened to be sitting on the stack for the second drive. One test run cheerfully claimed **121754G free**. The Rust version prints `0% 0G`.
 
+If there is no `nvme0n1`, the C version crashes, because it reads `/sys/block/nvme0n1/stat` without checking that it opened. The Rust version shows rates of zero.
+
 ## Changing the device or mounts
 
 The device and both mount points are compiled into the source:

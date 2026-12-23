@@ -235,9 +235,10 @@ make test                              # Rust tests, arena suite, old C tests co
 
 ## C and Rust side by side
 
-Run side by side, both versions printed the same thing except where listed here. The last two came from reading the code, so there may be more:
+Run side by side, both versions printed the same thing except where listed here. Some of these came from reading the code, so there may be more:
 
 - Where the C prints uninitialised memory (`gpu`, `disk`, `netip`), the Rust prints `0` or `N/A`.
+- Where a file the C reads is missing (the frequency file for `cpu`, the drive's `stat` for `disk`), the C crashes; the Rust shows `0`.
 - At `0%` GPU load, the C prints no digit (`%2.u`); the Rust prints `0`.
 - The Rust `datetime` block also shows the temperature.
 - `color.h` still has a debugging `printf` for values at or past the middle threshold. If a C block's first reading is that high (GPU at 60 °C, CPU at 50%, 64 GiB of memory in use), it prints before any `wprintf` does, glibc settles on narrow output, and every `wprintf` after that fails: the block stays silent until it is restarted. The Rust has no such line.

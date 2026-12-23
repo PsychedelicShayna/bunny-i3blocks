@@ -498,7 +498,7 @@ Inside the `MARENA_HASH_TEST` section, mebibytes acquire two alternate spellings
 ### ROT13 on Borrowed Stack
 *`alloca` in an inline helper, 20 lines.*
 
-Allocates a stack buffer with `alloca`, applies ROT13 to lowercase ASCII letters, and returns the pointer after `test1` has returned and its frame is gone. Compiled with GCC 16 and run, `stackframe` prints `X:(null)`: the compiler noticed where the pointer led and handed back nothing instead.
+Allocates a stack buffer with `alloca`, applies ROT13 to lowercase ASCII letters, and returns the pointer after `test1` has returned and its frame is gone. Without optimisation, `stackframe` prints the first few letters, `X:sbe v un`, and then whatever has moved into the frame since. With GCC 16 at `-O2` it prints `X:(null)`: the compiler noticed where the pointer led and handed back nothing instead.
 
 [`shared/tests/c/stackframe.c:7-26`](../shared/tests/c/stackframe.c#L7-L26) · committed 2025-12-29
 

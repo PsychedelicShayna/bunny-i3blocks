@@ -17,7 +17,7 @@ LIKE_A_LABEL = re.compile(rb"^[\s>*+-]*\[`[^`]*:\d")
 CLOSE = re.compile(rb"^ {0,3}(`{3,}|~{3,})[ \t]*\r?$")
 FENCE = re.compile(rb"^(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
 NESTED_FENCE = re.compile(rb"^[\s>*+-]+(?:`{3,}|~{3,})")
-SOURCE = {b"c", b"h", b"py", b"python", b"pl", b"perl", b"lua"}
+SOURCE = {b"c", b"h", b"py", b"python", b"pl", b"perl", b"lua", b"rs", b"rust", b"cpp"}
 SKIP = {"build", "target", ".git"}
 
 

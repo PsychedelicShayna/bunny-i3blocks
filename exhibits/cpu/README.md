@@ -6,6 +6,8 @@ Plots CPU usage as 32 scrolling braille characters (two usage measurements per c
 
 The chart scales dynamically using what Shayna named *temperature* in `shared/src/c/braille.h`: the ceiling rises quickly on spikes (`heat_rate = 0.9`) and cools down slowly afterwards (`cool_rate = 0.05`).
 
+The C version crashes on machines without `/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq`, as in many virtual machines. The Rust version shows a frequency of zero there.
+
 ## Build and install
 
 ```sh
