@@ -57,7 +57,7 @@ build: $(OUT)/$(IMPL)/$(NAME)
 # Copied under another name first, so that two rooms building at once never see
 # half a file.
 $(WORK)/private.h:
-	@cp -p $@.example $@.$$$$ && mv $@.$$$$ $@
+	@cp $@.example $@.$$$$ && mv $@.$$$$ $@
 	@echo 'No private.h yet, so the weather will be for Null Island. Edit $@.'
 
 # How the C was compiled last time. It only changes when the command does, so that
@@ -70,7 +70,7 @@ $(HOW): how
 	@printf '%s\n' '$(subst ','\'',$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.new
 	@if cmp -s $@.new $@; then rm $@.new; else mv $@.new $@; fi
 
-$(OUT)/c/$(NAME): src/c/$(NAME).c $(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
+$(OUT)/c/$(NAME): src/c/$(NAME).c $(filter-out $(WORK)/private.h,$(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h)) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
 	@mkdir -p $(@D)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
 
