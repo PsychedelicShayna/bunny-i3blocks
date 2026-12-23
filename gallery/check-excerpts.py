@@ -13,9 +13,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABEL = re.compile(rb"^\[`([^`:]+):(\d+)(?:-(\d+))?`\]\(([^)#]+)#L(\d+)(?:-L(\d+))?\)")
-LIKE_A_LABEL = re.compile(rb"^\s*\[`[^`]*:\d")
+LIKE_A_LABEL = re.compile(rb"^[\s>*+-]*\[`[^`]*:\d")
 CLOSE = re.compile(rb"^ {0,3}(`{3,}|~{3,})[ \t]*\r?$")
-FENCE = re.compile(rb"^ {0,3}(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
+FENCE = re.compile(rb"^(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
+NESTED_FENCE = re.compile(rb"^[\s>*+-]+(?:`{3,}|~{3,})")
 SOURCE = {b"c", b"h", b"py", b"python", b"pl", b"perl", b"lua"}
 SKIP = {"build", "target", ".git"}
 
@@ -43,6 +44,10 @@ def check(page, root=ROOT):
     label, i = None, 0
     while i < len(lines):
         fence = FENCE.match(lines[i])
+        if not fence and NESTED_FENCE.match(lines[i]):
+            yield i + 1, "a code fence inside something else, where Markdown changes what is shown"
+            label, i = None, i + 1
+            continue
         if not fence:
             if lines[i].strip():
                 if label:

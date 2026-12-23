@@ -42,6 +42,10 @@ class Frames(unittest.TestCase):
         for close in ("    ```", "``` `", "``"):
             self.crooked(GOOD.removesuffix("```\n") + close + "\nwrong\n```\n", "does not match")
 
+    def test_frames_inside_something_else(self):
+        self.crooked("> " + GOOD.removesuffix("\n").replace("\n", "\n> ") + "\n", "inside something else")
+        self.crooked(GOOD.replace("```", "  ```"), "inside something else")
+
     def test_windows_line_endings(self):
         self.crooked(GOOD.replace("\n", "\r\n"), "does not match")
 
