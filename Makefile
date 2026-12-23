@@ -47,7 +47,8 @@ install: $(addprefix install.,$(PIECES))
 $(addprefix build.,$(PIECES)): build.%:
 	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) build IMPL=$(patsubst .%,%,$(suffix $*))
 
-$(addprefix install.,$(PIECES)): install.%:
+# Built first by the rule above, so "make -j build install" compiles each piece once.
+$(addprefix install.,$(PIECES)): install.%: build.%
 	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) install IMPL=$(patsubst .%,%,$(suffix $*))
 
 $(ROOMS):
