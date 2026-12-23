@@ -54,3 +54,7 @@ required-features = ["net"]
 name = "weather"
 path = "exhibits/weather/src/rs/main.rs"
 required-features = ["net"]
+
+[[bin]]
+name = "eva"
+path = "exhibits/eva/src/rs/main.rs"
