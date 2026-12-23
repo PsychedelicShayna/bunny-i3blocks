@@ -2,6 +2,7 @@ use bnuuy_rustblocks::colors::{self, GREEN, ORANGE, RED};
 use bnuuy_rustblocks::i3bar::{self, Block};
 use bnuuy_rustblocks::run_once;
 use std::io;
+use std::path::PathBuf;
 use std::process::Command;
 use std::thread;
 use std::time::Duration;
@@ -37,8 +38,21 @@ fn parse_usage(output: &[u8]) -> Option<ClientUsage> {
     })
 }
 
+/// The helper named in XORG_CLIENTS_HELPER, or the one installed beside this
+/// program, or whichever is on PATH.
+fn helper() -> PathBuf {
+    if let Some(path) = std::env::var_os("XORG_CLIENTS_HELPER").filter(|path| !path.is_empty()) {
+        return path.into();
+    }
+    std::env::current_exe()
+        .ok()
+        .map(|program| program.with_file_name(HELPER))
+        .filter(|path| path.is_file())
+        .unwrap_or_else(|| HELPER.into())
+}
+
 fn sample_usage() -> Option<ClientUsage> {
-    let output = Command::new(std::env::var("XORG_CLIENTS_HELPER").as_deref().unwrap_or(HELPER)).output().ok()?;
+    let output = Command::new(helper()).output().ok()?;
     if !output.status.success() {
         return None;
     }
