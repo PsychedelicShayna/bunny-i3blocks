@@ -240,7 +240,13 @@ Both versions were run side by side and print the same thing, except:
 
 ## Rust library
 
-The shared Rust crate in [`Cargo.toml`](Cargo.toml) is still called `bnuuy-rustblocks`. Other projects can depend on it by Git address and revision.
+The shared Rust crate in [`Cargo.toml`](Cargo.toml) is still called `bnuuy-rustblocks`. Other projects can depend on it by Git address and revision:
+
+```toml
+bnuuy-rustblocks = { git = "https://github.com/PsychedelicShayna/bunny-i3blocks", rev = "<commit>", default-features = false }
+```
+
+The default feature, `net`, adds what the blocks that go online need.
 
 ## Licence
 

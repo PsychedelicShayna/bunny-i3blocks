@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
 license-file = "LICENSE"
+repository = "https://github.com/PsychedelicShayna/bunny-i3blocks"
 publish = false
 autobins = false
 autotests = false
