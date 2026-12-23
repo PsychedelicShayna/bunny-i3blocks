@@ -58,7 +58,7 @@ build: $(OUT)/$(IMPL)/$(NAME)
 # half a file.
 $(WORK)/private.h:
 	@cp $@.example $@.$$$$ && mv $@.$$$$ $@
-	@echo 'No private.h yet, so the weather will be for Null Island. Edit $@.'
+	@echo 'No private.h yet, so here is the example, set to Null Island. For your own weather, edit $@.'
 
 # How the C was compiled last time. It only changes when the command does, so that
 # BUILD=release after a debug build compiles again.
