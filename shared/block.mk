@@ -60,7 +60,17 @@ $(WORK)/private.h:
 	@cp -p $@.example $@.$$$$ && mv $@.$$$$ $@
 	@echo 'No private.h yet, so the weather will be for Null Island. Edit $@.'
 
-$(OUT)/c/$(NAME): src/c/$(NAME).c $(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h) $(if $(PRIVATE),$(WORK)/private.h)
+# How the C was compiled last time. It only changes when the command does, so that
+# BUILD=release after a debug build compiles again.
+HOW := $(OUT)/how/$(NAME)
+.PHONY: how
+how:
+$(HOW): how
+	@mkdir -p $(@D)
+	@printf '%s\n' '$(subst ','\'',$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.new
+	@if cmp -s $@.new $@; then rm $@.new; else mv $@.new $@; fi
+
+$(OUT)/c/$(NAME): src/c/$(NAME).c $(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
 	@mkdir -p $(@D)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
 
