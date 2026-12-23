@@ -66,3 +66,8 @@ path = "exhibits/xorg-clients/src/rs/main.rs"
 [[bin]]
 name = "anim-preview"
 path = "exhibits/creatures/src/rs/main.rs"
+
+[[test]]
+name = "smoke"
+path = "shared/tests/rs/smoke.rs"
+required-features = ["net"]

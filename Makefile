@@ -59,5 +59,6 @@ $(ROOMS):
 	@$(MAKE) --no-print-directory build BLOCKS=$@
 
 test:
+	cargo test
 	@$(MAKE) --no-print-directory -C arena test
 	@$(MAKE) --no-print-directory -C shared test
