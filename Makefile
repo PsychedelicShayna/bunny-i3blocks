@@ -9,6 +9,8 @@ SKIP   ?=
 IMPL   ?= c
 
 BLOCK_DIR ?= $(HOME)/.config/i3blocks/blocks
+# The rooms run in their own directory, so a relative path has to be settled here.
+override BLOCK_DIR := $(abspath $(BLOCK_DIR))
 
 versions = $(shell sed -n 's/^IMPLS *:= *//p' exhibits/$(1)/Makefile)
 name     = $(firstword $(subst :, ,$(1)))
@@ -49,7 +51,7 @@ $(addprefix build.,$(PIECES)): build.%:
 
 # Built first by the rule above, so "make -j build install" compiles each piece once.
 $(addprefix install.,$(PIECES)): install.%: build.%
-	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) install IMPL=$(patsubst .%,%,$(suffix $*))
+	@$(MAKE) --no-print-directory -C exhibits/$(basename $*) install IMPL=$(patsubst .%,%,$(suffix $*)) BLOCK_DIR='$(BLOCK_DIR)'
 
 $(ROOMS):
 	@$(MAKE) --no-print-directory build BLOCKS=$@
