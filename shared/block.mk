@@ -67,8 +67,8 @@ HOW := $(OUT)/how/$(NAME)
 how:
 $(HOW): how
 	@mkdir -p $(@D)
-	@printf '%s\n' '$(subst ','\'',$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.new
-	@if cmp -s $@.new $@; then rm $@.new; else mv $@.new $@; fi
+	@printf '%s\n' '$(subst ','\'',$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $(LDFLAGS) $(C_LIBS))' > $@.$$$$; \
+	if cmp -s $@.$$$$ $@; then rm $@.$$$$; else mv $@.$$$$ $@; fi
 
 $(OUT)/c/$(NAME): src/c/$(NAME).c $(filter-out $(WORK)/private.h,$(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h)) $(if $(PRIVATE),$(WORK)/private.h) $(HOW)
 	@mkdir -p $(@D)
