@@ -4,6 +4,7 @@
 #   IMPLS       the versions that can be built (c, rs, py), the default first
 #   C_LIBS      libraries for the C version
 #   C_FLAGS     extra compiler flags for the C version
+#   PRIVATE     yes, when the C version reads coordinates from private.h
 #   RS_FEATURES Cargo features for the Rust version
 #   RS_BIN      the Cargo binary, when it is not called NAME
 #   PY_SCRIPT   the script, for a Python version
@@ -53,11 +54,13 @@ CPPFLAGS += -I$(WORK) -DJSON_MACROS= -DUSLEEPFOR=1000000
 all: build
 build: $(OUT)/$(IMPL)/$(NAME)
 
+# Copied under another name first, so that two rooms building at once never see
+# half a file.
 $(WORK)/private.h:
-	cp $(WORK)/private.h.example $@
+	@cp -p $@.example $@.$$$$ && mv $@.$$$$ $@
 	@echo 'No private.h yet, so the weather will be for Null Island. Edit $@.'
 
-$(OUT)/c/$(NAME): src/c/$(NAME).c $(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h) $(WORK)/private.h
+$(OUT)/c/$(NAME): src/c/$(NAME).c $(wildcard $(WORK)/*.h $(WORK)/color/*.h $(WORK)/color/palettes/*.h) $(if $(PRIVATE),$(WORK)/private.h)
 	@mkdir -p $(@D)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(C_FLAGS) $< -o $@ $(LDFLAGS) $(C_LIBS)
 
