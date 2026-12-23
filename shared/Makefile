@@ -10,7 +10,7 @@ LIBS     := -ljson-c -lm
 
 COMPILES := testcolor testgeneric stackframe test_i3block_click_json test_pangov1
 
-.PHONY: test
+.PHONY: test again
 test: $(addprefix $(OUT)/,$(COMPILES))
 	@echo 'These have outlived the code they were testing, and are here to be read:'
 	@echo '  pango2         includes a pango2.h that is gone'
@@ -18,7 +18,9 @@ test: $(addprefix $(OUT)/,$(COMPILES))
 	@echo '  testblock      has a function signature pasted in as a call'
 	@echo '  testbraille    calls braille_inline_chart, which braille.h no longer has'
 
-$(OUT)/%: tests/c/%.c
+# Most of what they compile is in headers, so they are compiled every time.
+again:
+$(addprefix $(OUT)/,$(COMPILES)): $(OUT)/%: tests/c/%.c again
 	@mkdir -p $(@D)
 	$(CC) -g -w -DJSON_MACROS= $(EXTRA) $(INCLUDES) $< -o $@ $(LIBS)
 
