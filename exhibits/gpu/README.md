@@ -26,19 +26,35 @@ format=json
 
 ## C vs Rust
 
-- **When NVML fails:** `safeNvmlCall` prints the error to `stderr` and carries on, so `sample_gpu` copies `use.gpu` out of an uninitialised stack struct. [`shared/docs/reference/gpu.stdout`](../../shared/docs/reference/gpu.stdout) captures the result: `3494596799% 0°C`, calmly tinted green because the colour follows temperature and the GPU is at `0°C`. The Rust version returns `0% 0°C` and calls `nvmlShutdown()`.
+- **When NVML fails:** `safeNvmlCall` prints the error to `stderr` and carries on, so `sample_gpu` copies `use.gpu` out of an uninitialised stack struct. [`shared/docs/reference/gpu.stdout`](../../shared/docs/reference/gpu.stdout) captures the result: `3494596799% 0°C`, calmly tinted green because the colour follows the temperature, which starts at `0` and stays there when the query fails. The Rust version prints `0` for whatever it could not read, and calls `nvmlShutdown()` if NVML had started.
 - **At 0% load:** the C format specifier `%2.u` has precision zero and prints spaces with no digit (`  % 35°C`); the Rust version prints ` 0%`.
 
 ## On the wall
 
 ### `safeNvmlCall`
-*Macro and uninitialised `nvmlUtilization_t`, 25 lines.*
+*Macro and uninitialised `nvmlUtilization_t`, 42 lines.*
 
 Written *"to avoid error handling boilerplate repetition (:"*, it logs any NVML failure and marches straight on to copy `use.gpu`.
 
-[`exhibits/gpu/src/c/gpu.c:32-56`](src/c/gpu.c#L32-L56) · committed 2025-12-23 to 2026-01-12
+[`exhibits/gpu/src/c/gpu.c:16-57`](src/c/gpu.c#L16-L57) · committed 2025-12-23 to 2026-01-12
 
 ```c
+// to avoid error handling boilerplate repetition (:
+#define safeNvmlCall(err, call)             \
+    err = call;                             \
+    if(err != NVML_SUCCESS) {               \
+        fprintf(stderr,                     \
+                "%s:%d NVML Failure: %s\n", \
+                __FILE__,                   \
+                __LINE__,                   \
+                nvmlErrorString(err));      \
+    }
+
+typedef struct {
+    unsigned temperature;
+    unsigned utilization;
+    unsigned memoryusage;
+} gpu_metrics_t;
 
 gpu_metrics_t sample_gpu(void)
 {

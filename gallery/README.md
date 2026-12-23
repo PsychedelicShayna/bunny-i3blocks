@@ -9,7 +9,7 @@ A close reading of Shayna's hand-written C (and two early scripts) from across t
 ### `TAGMAP_CSTR` and `TAGMAP`
 *Two static lookup tables of 257 pointers each (9 populated, 248 `NULL`).*
 
-So a `pantag` bit flag (`0x0001` through `0x0100`) can index straight to its tag name without a `switch` or a bit scan, Shayna laid out 257 entries, mostly `NULL`, and then wrote the same 257 entries a second time in wide characters.
+So a `pantag` bit flag (`0x0001` through `0x0100`) can index straight to its tag name without a `switch` or a bit scan, Shayna laid out 257 entries, mostly `NULL`, twice: once in narrow characters and once in wide ones.
 
 [`shared/src/c/pango.h:16-39`](../shared/src/c/pango.h#L16-L39) · committed 2026-01-09
 
@@ -163,7 +163,7 @@ void concat_toblock(i3bar_block_t* block, ...)
 ### `BRAILLE_TABLE`
 *256 patterns in 16 rows of 16, plus the terminator.*
 
-All 256 eight-dot braille characters in one concatenated wide string literal, arranged by high and low nibble so any byte maps directly to its glyph. As Shayna wrote in `shared/docs/braille-table.md`, *"took me hours to lay out the numerically mapped one into a logical mapping."*
+All 256 eight-dot braille characters in one concatenated wide string literal, arranged by high and low nibble so any byte maps directly to its glyph. As Shayna wrote in `shared/docs/braille-table.md`, *"took me hours to lay out the numerically mapped one into a logical mapping"*.
 
 [`shared/src/c/braille.h:32-51`](../shared/src/c/braille.h#L32-L51) · committed 2025-12-29
 
@@ -392,11 +392,11 @@ Redefines `printf` and `fprintf` to `wprintf` and `fwprintf` with `L##format`, w
 ```
 
 ### The Reassembled Date
-*`strftime` into `char tf[24]`, reassembled character by character, 32 lines.*
+*`strftime` into `char tf[24]`, reassembled character by character, 33 lines.*
 
 Formats the timestamp into one compact string (`%a%d%b%H%M%S`), writes `// F r i  0 9  J a n` over the format string, and unpacks fourteen individual `tf[i]` bytes into two `wpomf` calls to print `Jan 09 Fri` and `HH:MM:SS`.
 
-[`exhibits/datetime/src/c/datetime.c:68-99`](../exhibits/datetime/src/c/datetime.c#L68-L99) · committed 2026-01-12 to 2026-01-16
+[`exhibits/datetime/src/c/datetime.c:68-100`](../exhibits/datetime/src/c/datetime.c#L68-L100) · committed 2026-01-12 to 2026-01-16
 
 ```c
         char tf[24] = { 0 };
@@ -431,6 +431,7 @@ Formats the timestamp into one compact string (`%a%d%b%H%M%S`), writes `// F r i
                 // M       M
                 tf[10], tf[11],
                 // S       S
+                tf[12], tf[13]),
 ```
 
 ### Room for Nothing

@@ -114,7 +114,7 @@ const wchar_t BRAILLE_TABLE[257] = {
 
 The clock formats `%a%d%b%H%M%S` into one buffer, writes `Fri 09 Jan` above the format string, and passes the individual bytes back in to print `Jan 09 Fri` followed by `HH:MM:SS`, each pair annotated with its own letter.
 
-[`exhibits/datetime/src/c/datetime.c:68-99`](exhibits/datetime/src/c/datetime.c#L68-L99) · committed 2026-01-12 to 2026-01-16
+[`exhibits/datetime/src/c/datetime.c:68-100`](exhibits/datetime/src/c/datetime.c#L68-L100) · committed 2026-01-12 to 2026-01-16
 
 ```c
         char tf[24] = { 0 };
@@ -149,6 +149,7 @@ The clock formats `%a%d%b%H%M%S` into one buffer, writes `Fri 09 Jan` above the 
                 // M       M
                 tf[10], tf[11],
                 // S       S
+                tf[12], tf[13]),
 ```
 
 See the rest in the [full gallery catalogue](gallery/README.md).

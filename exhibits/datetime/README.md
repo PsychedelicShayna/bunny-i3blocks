@@ -34,7 +34,7 @@ The unused `printf`-to-`wprintf` macro redefinition from the top of this file ha
 
 The shell ancestor printed `%a %d %b`, and the comment above the C format string still reads `Fri 09 Jan`, but when Shayna wired the indices into `wpomf` they swapped the month to the front so the bar reads `Jan 09 Fri`.
 
-[`exhibits/datetime/src/c/datetime.c:68-99`](src/c/datetime.c#L68-L99) · committed 2026-01-12 to 2026-01-16
+[`exhibits/datetime/src/c/datetime.c:68-100`](src/c/datetime.c#L68-L100) · committed 2026-01-12 to 2026-01-16
 
 ```c
         char tf[24] = { 0 };
@@ -69,4 +69,5 @@ The shell ancestor printed `%a %d %b`, and the comment above the C format string
                 // M       M
                 tf[10], tf[11],
                 // S       S
+                tf[12], tf[13]),
 ```
