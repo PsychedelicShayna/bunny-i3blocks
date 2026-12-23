@@ -17,17 +17,11 @@ fn assert_one_json_line(stdout: &[u8]) {
     let text = String::from_utf8_lossy(stdout);
     let lines = text.lines().collect::<Vec<_>>();
     assert_eq!(lines.len(), 1, "expected one stdout line: {text:?}");
+    let block: serde_json::Value = serde_json::from_str(lines[0])
+        .unwrap_or_else(|err| panic!("line was not JSON ({err}): {text:?}"));
     assert!(
-        lines[0].starts_with('{'),
-        "line did not start with object: {text:?}"
-    );
-    assert!(
-        lines[0].ends_with('}'),
-        "line did not end with object: {text:?}"
-    );
-    assert!(
-        lines[0].contains("\"full_text\""),
-        "line did not contain full_text: {text:?}"
+        block["full_text"].is_string(),
+        "full_text was missing or not a string: {text:?}"
     );
 }
 
