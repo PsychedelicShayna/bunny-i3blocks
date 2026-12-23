@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABEL = re.compile(rb"^\[`([^`:]+):(\d+)(?:-(\d+))?`\]\(([^)#]+)#L(\d+)(?:-L(\d+))?\)")
-LIKE_A_LABEL = re.compile(rb"\[`[^`]*:\d[\d-]*`\]\(")
+LIKE_A_LABEL = re.compile(rb"\[`[^`]*:\d[^`]*`\]")
 CLOSE = re.compile(rb"^ {0,3}(`{3,}|~{3,})[ \t]*\r?$")
 FENCE = re.compile(rb"^(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
 NESTED_FENCE = re.compile(rb"^[\s>*+-]+(?:`{3,}|~{3,})")

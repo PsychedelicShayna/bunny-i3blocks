@@ -46,6 +46,10 @@ class Frames(unittest.TestCase):
         self.crooked("> " + GOOD.removesuffix("\n").replace("\n", "\n> ") + "\n", "inside something else")
         self.crooked(GOOD.replace("```", "  ```"), "inside something else")
 
+    def test_other_kinds_of_link(self):
+        for label in ("[`a.c:1-2`][a]", "[`a.c:1-2`] (../a.c#L1-L2)", "[`a.c:1–2`](../a.c#L1-L2)"):
+            self.crooked(f"{label}\n\n```sh\nwrong\n```\n", "cannot read", folder="room")
+
     def test_a_label_in_the_middle_of_a_line(self):
         self.crooked("From " + GOOD.replace("```c", "```sh"), "cannot read", folder="room")
 
