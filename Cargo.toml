@@ -62,3 +62,7 @@ path = "exhibits/eva/src/rs/main.rs"
 [[bin]]
 name = "xorg-clients"
 path = "exhibits/xorg-clients/src/rs/main.rs"
+
+[[bin]]
+name = "anim-preview"
+path = "exhibits/creatures/src/rs/main.rs"
