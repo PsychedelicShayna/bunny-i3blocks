@@ -10,7 +10,9 @@ IMPL   ?= c
 
 BLOCK_DIR ?= $(HOME)/.config/i3blocks/blocks
 # The rooms run in their own directory, so a relative path has to be settled here.
-override BLOCK_DIR := $(abspath $(BLOCK_DIR))
+# Not every shell expands the ~ in BLOCK_DIR=~/blocks, and nobody wants a folder
+# called ~.
+override BLOCK_DIR := $(abspath $(patsubst ~/%,$(HOME)/%,$(BLOCK_DIR)))
 
 versions = $(shell sed -n 's/^IMPLS *:= *//p' exhibits/$(1)/Makefile)
 name     = $(firstword $(subst :, ,$(1)))
