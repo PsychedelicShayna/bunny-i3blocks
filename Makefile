@@ -29,9 +29,8 @@ help:
 	@printf '%s\n' \
 		'make list                              Every piece and the versions it comes in' \
 		'make cpu                               Build one piece' \
-		'make cpu IMPL=rs                       The same piece, in Rust' \
-		'make build BLOCKS="cpu:c volume:rs"    Build a selection, choosing the version of each' \
-		'make build SKIP="gpu eva"              Build everything except these' \
+		'make build BLOCKS="cpu volume"         Build a selection' \
+		'make build SKIP="gpu weather"          Build everything except these' \
 		'make install ...                       The same choices, then copy them to BLOCK_DIR' \
 		'make test                              Run the tests' \
 		'' \
