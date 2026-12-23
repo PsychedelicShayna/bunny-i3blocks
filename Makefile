@@ -37,7 +37,7 @@ help:
 		'make build BLOCKS="cpu:c volume:rs"    Build a selection, choosing the version of each' \
 		'make build SKIP="gpu eva"              Build everything except these' \
 		'make install ...                       The same choices, then copy them to BLOCK_DIR' \
-		'make test                              Run the tests' \
+		'make test                              Run the tests. SKIP=gpu does without the NVIDIA library' \
 		'' \
 		'Builds go to build/<version>/<name>. Delete build/ and target/ to start over.' \
 		'BLOCK_DIR is $(BLOCK_DIR)' \
@@ -60,6 +60,6 @@ $(ROOMS):
 	@$(MAKE) --no-print-directory build BLOCKS=$@
 
 test:
-	cargo test
+	cargo test $(if $(filter gpu,$(SKIP)),--no-default-features --features net)
 	@$(MAKE) --no-print-directory -C arena test
 	@$(MAKE) --no-print-directory -C shared test

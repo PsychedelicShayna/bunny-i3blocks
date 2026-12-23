@@ -44,11 +44,11 @@ fn run_once(name: &str) {
 
 #[test]
 fn block_binaries_emit_single_json_object() {
-    for name in [
-        "cpu", "gpu", "memory", "disk", "netip", "weather", "datetime",
-    ] {
+    for name in ["cpu", "memory", "disk", "netip", "weather", "datetime"] {
         run_once(name);
     }
+    #[cfg(feature = "nvml")]
+    run_once("gpu");
 }
 
 #[test]
