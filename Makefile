@@ -8,6 +8,7 @@ SKIP   ?=
 # The version to use when a name does not say. A piece without it uses its own.
 IMPL   ?= c
 
+CARGO     ?= cargo
 BLOCK_DIR ?= $(HOME)/.config/i3blocks/blocks
 # The rooms run in their own directory, so a relative path has to be settled here.
 # Not every shell expands the ~ in BLOCK_DIR=~/blocks, and nobody wants a folder
@@ -60,6 +61,6 @@ $(ROOMS):
 	@$(MAKE) --no-print-directory build BLOCKS=$@
 
 test:
-	cargo test $(if $(filter gpu,$(SKIP)),--no-default-features --features net)
+	$(CARGO) test $(if $(filter gpu,$(SKIP)),--no-default-features --features net)
 	@$(MAKE) --no-print-directory -C arena test
 	@$(MAKE) --no-print-directory -C shared test

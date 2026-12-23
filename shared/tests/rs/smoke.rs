@@ -1,11 +1,11 @@
-use std::path::PathBuf;
 use std::process::Command;
 
-fn bin(name: &str) -> PathBuf {
-    let key = format!("CARGO_BIN_EXE_{name}");
-    std::env::var_os(&key)
-        .map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(format!("target/debug/{name}")))
+// Cargo fills these in while compiling, so they follow --release and the target
+// directory.
+macro_rules! bin {
+    ($name:literal) => {
+        ($name, env!(concat!("CARGO_BIN_EXE_", $name)))
+    };
 }
 
 fn assert_one_json_line(stdout: &[u8]) {
@@ -25,10 +25,10 @@ fn assert_one_json_line(stdout: &[u8]) {
     );
 }
 
-fn run_once(name: &str) {
+fn run_once((name, path): (&str, &str)) {
     let output = Command::new("timeout")
         .arg("8s")
-        .arg(bin(name))
+        .arg(path)
         .env("RUSTBLOCKS_ONCE", "1")
         .env("RUSTBLOCKS_NO_NET", "1")
         .output()
@@ -44,17 +44,20 @@ fn run_once(name: &str) {
 
 #[test]
 fn block_binaries_emit_single_json_object() {
-    for name in ["cpu", "memory", "disk", "netip", "weather", "datetime"] {
-        run_once(name);
-    }
+    run_once(bin!("cpu"));
+    run_once(bin!("memory"));
+    run_once(bin!("disk"));
+    run_once(bin!("netip"));
+    run_once(bin!("weather"));
+    run_once(bin!("datetime"));
     #[cfg(feature = "nvml")]
-    run_once("gpu");
+    run_once(bin!("gpu"));
 }
 
 #[test]
 fn volume_emits_with_open_stdin() {
-    let exe = bin("volume");
-    let command = format!("sleep 2 | \"{}\"", exe.display());
+    let (_, exe) = bin!("volume");
+    let command = format!("sleep 2 | \"{}\"", exe);
     let output = Command::new("timeout")
         .args(["4s", "bash", "-c", &command])
         .env("RUSTBLOCKS_ONCE", "1")
