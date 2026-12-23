@@ -13,12 +13,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LABEL = re.compile(rb"^\[`([^`:]+):(\d+)(?:-(\d+))?`\]\(([^)#]+)#L(\d+)(?:-L(\d+))?\)")
-LIKE_A_LABEL = re.compile(rb"^[\s>*+-]*\[`[^`]*:\d")
+LIKE_A_LABEL = re.compile(rb"\[`[^`]*:\d[\d-]*`\]\(")
 CLOSE = re.compile(rb"^ {0,3}(`{3,}|~{3,})[ \t]*\r?$")
 FENCE = re.compile(rb"^(`{3,}|~{3,})\s*([^\s`]*)[^`]*$")
 NESTED_FENCE = re.compile(rb"^[\s>*+-]+(?:`{3,}|~{3,})")
-SOURCE = {b"c", b"h", b"py", b"python", b"pl", b"perl", b"lua", b"rs", b"rust", b"cpp"}
+# Outside the gallery, only commands and settings may go without a label.
+NOT_SOURCE = {b"sh", b"ini", b"toml"}
 SKIP = {"build", "target", ".git"}
+# Shayna's own notes hang here as they are. They quote nothing.
+NOTES = ROOT / "shared" / "docs"
 
 
 def compare(label, quoted, page, root):
@@ -53,7 +56,7 @@ def check(page, root=ROOT):
                 if label:
                     yield label_at, "a label with no code under it"
                 label, label_at = LABEL.match(lines[i]), i + 1
-                if not label and LIKE_A_LABEL.match(lines[i]):
+                if not label and LIKE_A_LABEL.search(lines[i]):
                     yield label_at, "a label this script cannot read"
             i += 1
             continue
@@ -64,7 +67,7 @@ def check(page, root=ROOT):
             yield i + 1, "a code fence that never closes"
         elif label:
             yield i + 1, compare(label, lines[i + 1 : end], page, root)
-        elif in_gallery or fence[2].lower() in SOURCE:
+        elif in_gallery or fence[2] not in NOT_SOURCE:
             yield i + 1, "code without a label saying where it is from"
         label, i = None, end + 1
     if label:
@@ -72,7 +75,7 @@ def check(page, root=ROOT):
 
 
 def main():
-    pages = (p for p in sorted(ROOT.rglob("*.md")) if not SKIP & set(p.relative_to(ROOT).parts))
+    pages = (p for p in sorted(ROOT.rglob("*.md")) if not SKIP & set(p.relative_to(ROOT).parts) and NOTES not in p.parents)
     results = [(page.relative_to(ROOT), *r) for page in pages for r in check(page)]
     wrong = [r for r in results if r[2]]
     for page, line, problem in wrong:

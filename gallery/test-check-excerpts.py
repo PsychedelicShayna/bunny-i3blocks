@@ -46,6 +46,9 @@ class Frames(unittest.TestCase):
         self.crooked("> " + GOOD.removesuffix("\n").replace("\n", "\n> ") + "\n", "inside something else")
         self.crooked(GOOD.replace("```", "  ```"), "inside something else")
 
+    def test_a_label_in_the_middle_of_a_line(self):
+        self.crooked("From " + GOOD.replace("```c", "```sh"), "cannot read", folder="room")
+
     def test_windows_line_endings(self):
         self.crooked(GOOD.replace("\n", "\r\n"), "does not match")
 
@@ -61,7 +64,8 @@ class Frames(unittest.TestCase):
         self.crooked(GOOD.replace("#L1-L2", "#L2-L3"), "somewhere other")
 
     def test_missing_pieces(self):
-        self.crooked("```python\nx\n```\n", "without a label", folder="room")
+        for language in ("python", "rust", ""):
+            self.crooked(f"```{language}\nx\n```\n", "without a label", folder="room")
         self.crooked("```\nx\n```\n", "without a label")
         self.crooked(GOOD.removesuffix("```\n"), "never closes")
         self.crooked("[`a.c:1`](../a.c#L1)\n\nNo code.\n", "no code under it")
