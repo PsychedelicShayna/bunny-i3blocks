@@ -1,0 +1,15 @@
+# Built pieces. Make them again with make; they never belong in git.
+/build/
+/target/
+/blocks/
+*.out
+
+# Your coordinates.
+private.h
+private.env
+
+.cache
+compile_commands.json
+*.bak
+*.log
+__pycache__/
