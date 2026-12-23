@@ -251,7 +251,7 @@ The shared Rust crate in [`Cargo.toml`](Cargo.toml) is still called `bnuuy-rustb
 bnuuy-rustblocks = { git = "https://github.com/PsychedelicShayna/bunny-i3blocks", rev = "<commit>", default-features = false }
 ```
 
-The default feature, `net`, adds what the blocks that go online need.
+The default features are `net`, for the blocks that go online, and `nvml`, which builds the `gpu` block and links `libnvidia-ml`.
 
 ## Licence
 

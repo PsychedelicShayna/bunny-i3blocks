@@ -2,9 +2,10 @@
 """Check that every framed excerpt matches the file it was taken from.
 
 An excerpt is a line linking to `path:first-last`, then a code fence. The fence
-must hold exactly those lines, byte for byte. Quoted code without such a line
+must hold exactly those lines, byte for byte. Fenced code without such a line
 above it is reported too, so nothing gets quoted from memory, and so is a label
-or a fence this script cannot read, so nothing slips past it either.
+or a fence this script cannot read. It does not look for code shown any other way,
+such as <pre>.
 """
 
 import re
